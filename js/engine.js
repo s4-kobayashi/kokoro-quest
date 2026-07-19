@@ -58,18 +58,45 @@ function defaultState() {
     lastLoginBonus: null,
   };
 }
+function isPlainObject(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+// 破損セーブでもデフォルト形状に矯正する深めのマージ(ネストが壊れていたらデフォルトを採用)
+function reconcileState(s) {
+  const d = defaultState(); // 汚さないフォールバック用の pristine 既定値
+  if (!isPlainObject(s)) return d;
+  const out = defaultState(); // 別インスタンスに一つずつ検証して積む
+  out.version       = 1;
+  out.xp            = Number.isFinite(s.xp) ? s.xp : d.xp;
+  out.level         = Number.isFinite(s.level) ? s.level : d.level;
+  out.lastLoginBonus = typeof s.lastLoginBonus === "string" ? s.lastLoginBonus : d.lastLoginBonus;
+  out.skillXP  = isPlainObject(s.skillXP)  ? s.skillXP  : d.skillXP;
+  out.badges   = isPlainObject(s.badges)   ? s.badges   : d.badges;
+  out.quizSeen = isPlainObject(s.quizSeen) ? s.quizSeen : d.quizSeen;
+  out.streak   = isPlainObject(s.streak)   ? Object.assign(defaultState().streak, s.streak) : d.streak;
+  out.stats    = isPlainObject(s.stats)    ? Object.assign(defaultState().stats,  s.stats)  : d.stats;
+  out.stats.games = isPlainObject(out.stats.games) ? out.stats.games : {};
+  out.journal  = Array.isArray(s.journal)  ? s.journal  : d.journal;
+  out.daily    = isPlainObject(s.daily) && Array.isArray(s.daily.quests) ? s.daily : d.daily;
+  return out;
+}
 function loadState() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return defaultState();
-    const s = JSON.parse(raw);
-    return Object.assign(defaultState(), s);
+    return reconcileState(JSON.parse(raw));
   } catch (e) {
     return defaultState();
   }
 }
 function saveState(state) {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  // にっき履歴の無制限成長を抑える(直近60件のみ保持)
+  if (state.journal && state.journal.length > 60) {
+    state.journal = state.journal.slice(-60);
+  }
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // QuotaExceeded/ プライベートブラウジング等でもアプリを落とさない
+  }
 }
 
 // ---- レベルカーブ: レベル n→n+1 に必要なXP = 40 + 20*(n-1)、最大30 ----
@@ -90,7 +117,8 @@ function buildDaily(state, day) {
   const rnd = seededRandom("kq-" + day);
   const quiz = QUIZZES[Math.floor(rnd() * QUIZZES.length)];
   // ミッションはクイズと別領域から選ぶ
-  const otherMissions = MISSIONS.filter(m => m.skill !== quiz.skill);
+  let otherMissions = MISSIONS.filter(m => m.skill !== quiz.skill);
+  if (otherMissions.length === 0) otherMissions = MISSIONS; // データ配分が崩れても落とさない
   const useJournal = Math.floor(rnd() * 3) === 0; // 3日に1回ペースでにっき
   const mission = otherMissions[Math.floor(rnd() * otherMissions.length)];
   const gameKeys = Object.keys(GAME_DEFS);
@@ -129,8 +157,8 @@ function touchStreak(state) {
   st.lastActive = today;
   if (st.cur > st.best) st.best = st.cur;
   state.stats.bestStreak = st.best;
-  // 7日ごとにおまもり補充(最大1)
-  if (st.cur > 0 && st.cur % 7 === 0) st.omamori = 1;
+  // 7日ごとにおまもり補充(最大1)。ただし今このティックで消費した日は補充しない(消費コストの相殺を防ぐ)
+  if (st.cur > 0 && st.cur % 7 === 0 && event !== "omamori") st.omamori = 1;
   return event;
 }
 

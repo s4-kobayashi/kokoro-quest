@@ -12,6 +12,9 @@
   --yuyake-deep: #B94A22;
   --ink-soft: #6A6382;
   --paper2: #FFEED2;
+  --card: #FFFFFF;
+  --wakaba-tint: #E7F6EC;
+  --momo-tint: #FCE4EF;
   --font-display: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
   --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
   --r-panel: 20px;
@@ -75,7 +78,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .buddy-name { font-family: var(--font-display); font-size: 1rem; margin-top: 4px; }
 .buddy-say {
   display: inline-block; margin-top: 10px; padding: 10px 18px;
-  background: #FFF; border: 2px solid var(--yoru); border-radius: var(--r-panel);
+  background: var(--card); border: 2px solid var(--yoru); border-radius: var(--r-panel);
   font-size: 0.95rem; position: relative; max-width: 90%;
 }
 .buddy-say::before {
@@ -91,7 +94,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 }
 .quest-card {
   display: flex; align-items: center; gap: 14px; width: 100%;
-  background: #FFF; border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
+  background: var(--card); border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
   padding: 14px 16px; margin-bottom: 12px; text-align: left;
   box-shadow: var(--shadow-1);
   transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
@@ -110,7 +113,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 /* ---- タブバー ---- */
 .tabbar {
   position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
-  background: #FFF; border-top: 2.5px solid var(--yoru);
+  background: var(--card); border-top: 2.5px solid var(--yoru);
   padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   animation: rise-in 0.7s var(--ease-out) 0.6s both;
 }
@@ -127,13 +130,13 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .page-title { font-family: var(--font-display); font-size: 1.6rem; }
 .btn-back {
   width: 44px; height: 44px; border-radius: var(--r-pill);
-  border: 2.5px solid var(--yoru); background: #FFF; font-size: 1.2rem;
+  border: 2.5px solid var(--yoru); background: var(--card); font-size: 1.2rem;
   box-shadow: var(--shadow-1);
 }
 .btn-back:active { transform: translateY(1px); box-shadow: none; }
 .skill-chip {
   padding: 4px 14px; border-radius: var(--r-pill);
-  background: #FFF; border: 2.5px solid var(--chip, var(--sora)); color: var(--yoru); font-weight: 700; font-size: 0.85rem;
+  background: var(--card); border: 2.5px solid var(--chip, var(--sora)); color: var(--yoru); font-weight: 700; font-size: 0.85rem;
 }
 .btn {
   display: inline-block; padding: 12px 28px; border-radius: var(--r-pill);
@@ -149,7 +152,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .empty { color: var(--ink-soft); font-size: 0.9rem; }
 .toast {
   position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
-  background: var(--yoru); color: #FFF; padding: 10px 20px; border-radius: var(--r-pill);
+  background: var(--yoru); color: var(--card); padding: 10px 20px; border-radius: var(--r-pill);
   font-weight: 700; animation: rise-in 0.4s var(--ease-out) both; z-index: 50;
   white-space: nowrap;
 }
@@ -158,16 +161,16 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .quiz-q { font-size: 1.25rem; line-height: 1.7; margin-bottom: 20px; }
 .choice {
   display: block; width: 100%; text-align: left;
-  background: #FFF; border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
+  background: var(--card); border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
   padding: 14px 16px; margin-bottom: 10px; font-size: 1rem; min-height: 52px;
   box-shadow: var(--shadow-1);
   transition: transform 0.15s var(--ease-out);
 }
 .choice:not(:disabled):hover { transform: translateY(-2px); }
-.choice.best { border-color: var(--wakaba); background: #EFF9F1; }
-.choice.picked-best { background: #DDF3E4; border-width: 3.5px; border-color: var(--wakaba); }
+.choice.best { border-color: var(--wakaba); background: var(--wakaba-tint); }
+.choice.picked-best { background: var(--wakaba-tint); border-width: 3.5px; border-color: var(--wakaba); }
 .choice.picked { background: var(--paper2); }
-.quiz-why { background: #FFF; border: 2px dashed var(--yoru); border-radius: var(--r-panel); padding: 14px; margin: 14px 0; }
+.quiz-why { background: var(--card); border: 2px dashed var(--yoru); border-radius: var(--r-panel); padding: 14px; margin: 14px 0; }
 .quiz-xp { font-family: var(--font-display); color: var(--yuyake-deep); font-size: 1.1rem; margin-bottom: 12px; }
 
 /* ---- ミッション ---- */
@@ -181,7 +184,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
 .mood {
   display: flex; flex-direction: column; align-items: center; padding: 8px 2px;
-  background: #FFF; border: 2px solid rgba(69, 60, 99, 0.25); border-radius: var(--r-panel);
+  background: var(--card); border: 2px solid rgba(69, 60, 99, 0.25); border-radius: var(--r-panel);
   min-height: 64px;
 }
 .mood span { font-size: 1.5rem; }
@@ -190,7 +193,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .journal-prompt { font-weight: 700; margin-bottom: 8px; }
 .journal textarea {
   width: 100%; font-family: inherit; font-size: 1rem; padding: 12px;
-  border: 2.5px solid var(--yoru); border-radius: var(--r-panel); background: #FFF;
+  border: 2.5px solid var(--yoru); border-radius: var(--r-panel); background: var(--card);
   resize: vertical; margin-bottom: 14px;
 }
 .journal .btn-big { margin-bottom: 8px; }
@@ -216,7 +219,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 /* がまんチャレンジ */
 .wait-pad {
   width: 100%; min-height: 180px; border-radius: var(--r-panel);
-  border: 3px solid var(--yoru); background: #FFF;
+  border: 3px solid var(--yoru); background: var(--card);
   font-family: var(--font-display); font-size: 1.5rem; line-height: 1.5;
   box-shadow: var(--shadow-2); margin-top: 8px;
 }
@@ -238,19 +241,19 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
   transition: transform 0.2s var(--ease-out), background 0.2s;
 }
 .memory-card .memory-face { color: var(--yoru); font-family: var(--font-display); }
-.memory-card.open, .memory-card.matched { background: #FFF; }
+.memory-card.open, .memory-card.matched { background: var(--card); }
 .memory-card.open .memory-face, .memory-card.matched .memory-face { color: inherit; }
 .memory-card.matched { border-color: var(--wakaba); opacity: 0.8; }
 
 /* だんどりパズル */
 .puzzle-list { display: flex; flex-direction: column; gap: 8px; }
 .puzzle-step {
-  padding: 12px 16px; background: #FFF; border: 2.5px solid var(--yoru);
+  padding: 12px 16px; background: var(--card); border: 2.5px solid var(--yoru);
   border-radius: var(--r-panel); font-size: 1rem; text-align: left; min-height: 50px;
   box-shadow: var(--shadow-1);
 }
-.puzzle-step.ok { background: #DDF3E4; border-color: var(--wakaba); box-shadow: none; }
-.puzzle-step.ng { background: #FCE4EF; border-color: var(--momo); }
+.puzzle-step.ok { background: var(--wakaba-tint); border-color: var(--wakaba); box-shadow: none; }
+.puzzle-step.ng { background: var(--momo-tint); border-color: var(--momo); }
 
 /* ---- きろく ---- */
 .skill-row { display: grid; grid-template-columns: 7.5em 1fr 3em; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -260,7 +263,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .skill-val { font-variant-numeric: tabular-nums; font-size: 0.85rem; text-align: right; }
 .journal-entry {
   display: flex; gap: 10px; align-items: baseline; padding: 10px 12px;
-  background: #FFF; border-radius: var(--r-panel); margin-bottom: 8px; border: 2px solid rgba(69, 60, 99, 0.15);
+  background: var(--card); border-radius: var(--r-panel); margin-bottom: 8px; border: 2px solid rgba(69, 60, 99, 0.15);
 }
 .journal-day { font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--ink-soft); }
 .journal-mood { font-size: 1.1rem; }
@@ -271,7 +274,7 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
 .evolve-note { font-size: 0.85rem; color: var(--ink-soft); }
 .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .badge {
-  background: #FFF; border: 2px solid rgba(69, 60, 99, 0.2); border-radius: var(--r-panel);
+  background: var(--card); border: 2px solid rgba(69, 60, 99, 0.2); border-radius: var(--r-panel);
   padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px;
 }
 .badge.got { border-color: var(--yoru); box-shadow: var(--shadow-1); }

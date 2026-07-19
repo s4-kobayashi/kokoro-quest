@@ -17,6 +17,7 @@ Hallmark · genre: playful · theme: Hum系カスタム「こころパレット�
 - `--sumire` #9B7EDE すみれ(感情コントロール)
 - `--momo`  #F077A8 もも(好奇心)
 ※アクセント6色は6スキル領域のデータエンコーディング(装飾でなく機能)。地の面積は milk 一色で規律を保つ。
+- 派生トークン(場当たりhex禁止のため named 化): `--card` #FFF(カード地)/ `--paper2` #FFEED2(フレーム外・タブ選択)/ `--wakaba-tint` #E7F6EC(正解フィードバック=wakaba明度上げ)/ `--momo-tint` #FCE4EF(不正解フィードバック=momo明度上げ)/ `--ink-soft` #6A6382(二次テキスト・AA 5.4:1)/ `--yuyake-deep` #B94A22(XP文字・AA)。全て6中核色いずれかの明度派生で、色相を増やさない(color.md「主色を明度で使い倒す」)。
 
 ## Type(2役割)
 - display: "Mochiy Pop One"(単一ウェイト・ポップだが幼稚でない) — 見出し・数字・レベル
