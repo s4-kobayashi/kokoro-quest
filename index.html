@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ココロクエスト — 毎日たのしく心をきたえる</title>
+<meta name="description" content="小学生高学年向け。やり抜く力・自制心・思いやりなどの非認知能力を、毎日のクエストとミニゲームで楽しくきたえるサイト。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="frame">
+  <main id="app" class="app screen-home" tabindex="-1"></main>
+  <nav class="tabbar" aria-label="メインメニュー">
+    <button data-tab="home" aria-current="page"><span aria-hidden="true">🏠</span>ホーム</button>
+    <button data-tab="play" aria-current="false"><span aria-hidden="true">🕹️</span>あそぶ</button>
+    <button data-tab="record" aria-current="false"><span aria-hidden="true">📈</span>きろく</button>
+    <button data-tab="zukan" aria-current="false"><span aria-hidden="true">📚</span>ずかん</button>
+  </nav>
+</div>
+<noscript><p style="padding:2rem;text-align:center">このサイトを使うには JavaScript をオンにしてね。</p></noscript>
+<script src="js/data/quizzes.js"></script>
+<script src="js/data/missions.js"></script>
+<script src="js/data/journal.js"></script>
+<script src="js/data/badges.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

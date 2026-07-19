@@ -1,0 +1,319 @@
+﻿/* Hallmark · genre: playful · theme: Hum系カスタム「こころパレット」 · macrostructure: component(アプリ) · enrichment: Tier B 手組みSVG(ココロン) · nav: tabbar · footer: none */
+/* フォントモード: Google Fonts link 可(GitHub Pages・CSPなし) */
+:root {
+  --milk: #FFF7EA;
+  --yoru: #453C63;
+  --yuyake: #FF7A59;
+  --sora: #3FB8D8;
+  --himawari: #F5C33B;
+  --wakaba: #5FBE7A;
+  --sumire: #9B7EDE;
+  --momo: #F077A8;
+  --yuyake-deep: #B94A22;
+  --ink-soft: #6A6382;
+  --paper2: #FFEED2;
+  --font-display: "Mochiy Pop One", "Zen Maru Gothic", sans-serif;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --r-panel: 20px;
+  --r-pill: 999px;
+  --shadow-1: 0 3px 0 rgba(69, 60, 99, 0.18);
+  --shadow-2: 0 6px 0 rgba(69, 60, 99, 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion: 1; /* reduced-motion 一括ゲート */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body {
+  font-family: var(--font-body);
+  color: var(--yoru);
+  background: var(--paper2);
+  background-image: radial-gradient(rgba(69, 60, 99, 0.07) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  min-height: 100dvh;
+  line-height: 1.6;
+}
+button { font-family: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+button:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid var(--sora);
+  outline-offset: 2px;
+}
+
+/* ---- アプリフレーム ---- */
+.frame {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--milk);
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid rgba(69, 60, 99, 0.15); border-right: 2px solid rgba(69, 60, 99, 0.15);
+}
+.app { flex: 1; padding: 16px 16px 24px; outline: none; }
+
+/* ---- ヘッダー(ホーム) ---- */
+.top { display: flex; align-items: center; gap: 12px; animation: rise-in 0.7s var(--ease-out) both; }
+.top-level { flex: 1; display: flex; align-items: center; gap: 10px; }
+.lv-num { font-family: var(--font-display); font-size: 1.15rem; }
+.xpbar {
+  flex: 1; height: 14px; background: rgba(69, 60, 99, 0.12);
+  border-radius: var(--r-pill); overflow: hidden;
+}
+.xpbar-fill { height: 100%; background: var(--himawari); border-radius: var(--r-pill); transition: width 0.5s var(--ease-out); }
+.top-streak { font-family: var(--font-display); font-size: 1.1rem; display: flex; align-items: center; gap: 2px; }
+.top-streak b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.omamori { font-size: 0.9rem; }
+
+/* ---- ココロン ---- */
+.buddy-zone { text-align: center; padding: 20px 0 8px; animation: rise-in 0.7s var(--ease-out) 0.15s both; }
+.buddy { display: inline-block; }
+.buddy-name { font-family: var(--font-display); font-size: 1rem; margin-top: 4px; }
+.buddy-say {
+  display: inline-block; margin-top: 10px; padding: 10px 18px;
+  background: #FFF; border: 2px solid var(--yoru); border-radius: var(--r-panel);
+  font-size: 0.95rem; position: relative; max-width: 90%;
+}
+.buddy-say::before {
+  content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent; border-bottom-color: var(--yoru);
+}
+
+/* ---- クエスト ---- */
+.quests { margin-top: 20px; }
+.quests-title {
+  font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.quest-card {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  background: #FFF; border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
+  padding: 14px 16px; margin-bottom: 12px; text-align: left;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+  animation: rise-in 0.7s var(--ease-out) both;
+  min-height: 64px;
+}
+.quest-card:not(:disabled):hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.quest-card:not(:disabled):active { transform: translateY(1px); box-shadow: none; }
+.quest-card.done { opacity: 0.55; box-shadow: none; }
+.quest-icon { font-size: 1.7rem; }
+.quest-body { display: flex; flex-direction: column; }
+.quest-body b { font-size: 1.05rem; }
+.quest-body small { color: var(--ink-soft); }
+.date-note { text-align: center; color: var(--ink-soft); font-size: 0.8rem; margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+/* ---- タブバー ---- */
+.tabbar {
+  position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: #FFF; border-top: 2.5px solid var(--yoru);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  animation: rise-in 0.7s var(--ease-out) 0.6s both;
+}
+.tabbar button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.75rem; font-weight: 700; padding: 6px 0; border-radius: var(--r-panel);
+  min-height: 52px;
+}
+.tabbar button span { font-size: 1.3rem; }
+.tabbar button[aria-current="page"] { background: var(--paper2); }
+
+/* ---- ページ共通 ---- */
+.page-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.page-title { font-family: var(--font-display); font-size: 1.6rem; }
+.btn-back {
+  width: 44px; height: 44px; border-radius: var(--r-pill);
+  border: 2.5px solid var(--yoru); background: #FFF; font-size: 1.2rem;
+  box-shadow: var(--shadow-1);
+}
+.btn-back:active { transform: translateY(1px); box-shadow: none; }
+.skill-chip {
+  padding: 4px 14px; border-radius: var(--r-pill);
+  background: #FFF; border: 2.5px solid var(--chip, var(--sora)); color: var(--yoru); font-weight: 700; font-size: 0.85rem;
+}
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: var(--r-pill);
+  font-family: var(--font-display); font-size: 1rem; min-height: 48px;
+  border: 2.5px solid var(--yoru); box-shadow: var(--shadow-1);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+.btn:active { transform: translateY(2px); box-shadow: none; }
+.btn-primary { background: var(--himawari); color: var(--yoru); }
+.btn-big { width: 100%; font-size: 1.2rem; padding: 16px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.list-label { font-family: var(--font-display); font-size: 1.1rem; margin: 18px 0 10px; }
+.empty { color: var(--ink-soft); font-size: 0.9rem; }
+.toast {
+  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
+  background: var(--yoru); color: #FFF; padding: 10px 20px; border-radius: var(--r-pill);
+  font-weight: 700; animation: rise-in 0.4s var(--ease-out) both; z-index: 50;
+  white-space: nowrap;
+}
+
+/* ---- クイズ ---- */
+.quiz-q { font-size: 1.25rem; line-height: 1.7; margin-bottom: 20px; }
+.choice {
+  display: block; width: 100%; text-align: left;
+  background: #FFF; border: 2.5px solid var(--yoru); border-radius: var(--r-panel);
+  padding: 14px 16px; margin-bottom: 10px; font-size: 1rem; min-height: 52px;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.15s var(--ease-out);
+}
+.choice:not(:disabled):hover { transform: translateY(-2px); }
+.choice.best { border-color: var(--wakaba); background: #EFF9F1; }
+.choice.picked-best { background: #DDF3E4; border-width: 3.5px; border-color: var(--wakaba); }
+.choice.picked { background: var(--paper2); }
+.quiz-why { background: #FFF; border: 2px dashed var(--yoru); border-radius: var(--r-panel); padding: 14px; margin: 14px 0; }
+.quiz-xp { font-family: var(--font-display); color: var(--yuyake-deep); font-size: 1.1rem; margin-bottom: 12px; }
+
+/* ---- ミッション ---- */
+.mission { text-align: center; }
+.mission-eyecatch { font-size: 3rem; }
+.mission-text { font-size: 1.3rem; line-height: 1.7; margin: 12px 0; }
+.mission-tip { color: var(--ink-soft); margin-bottom: 24px; }
+
+/* ---- にっき ---- */
+.journal-q { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 12px; }
+.mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+.mood {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 2px;
+  background: #FFF; border: 2px solid rgba(69, 60, 99, 0.25); border-radius: var(--r-panel);
+  min-height: 64px;
+}
+.mood span { font-size: 1.5rem; }
+.mood small { font-size: 0.7rem; font-weight: 700; }
+.mood.sel { border-color: var(--yoru); background: var(--paper2); box-shadow: var(--shadow-1); }
+.journal-prompt { font-weight: 700; margin-bottom: 8px; }
+.journal textarea {
+  width: 100%; font-family: inherit; font-size: 1rem; padding: 12px;
+  border: 2.5px solid var(--yoru); border-radius: var(--r-panel); background: #FFF;
+  resize: vertical; margin-bottom: 14px;
+}
+.journal .btn-big { margin-bottom: 8px; }
+
+/* ---- ゲーム共通 ---- */
+.game-stage { text-align: center; }
+.game-lead { font-size: 1.05rem; margin-bottom: 18px; }
+.game-sub { color: var(--ink-soft); font-size: 0.9rem; margin: 10px 0; }
+.game-after { text-align: center; margin-top: 12px; }
+
+/* こきゅうトレ */
+.breath-stage { height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.breath-circle {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--sumire); border: 3px solid var(--yoru);
+  transform: scale(1); transition: transform 4s linear;
+}
+.breath-circle.inhale { transform: scale(1.8); }
+.breath-circle.hold { transform: scale(1.8); }
+.breath-circle.exhale { transform: scale(1); }
+.breath-label { font-family: var(--font-display); font-size: 1.2rem; }
+
+/* がまんチャレンジ */
+.wait-pad {
+  width: 100%; min-height: 180px; border-radius: var(--r-panel);
+  border: 3px solid var(--yoru); background: #FFF;
+  font-family: var(--font-display); font-size: 1.5rem; line-height: 1.5;
+  box-shadow: var(--shadow-2); margin-top: 8px;
+}
+.wait-pad span { font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+.wait-pad.waiting { background: var(--paper2); }
+.wait-pad.go { background: var(--yuyake); color: var(--yoru); }
+.wait-pad.go span { color: rgba(69, 60, 99, 0.8); }
+.wait-pad.fail { background: var(--sora); color: var(--yoru); }
+.wait-pad.fail span { color: rgba(69, 60, 99, 0.8); }
+.wait-pad.clear { background: var(--wakaba); color: var(--yoru); }
+.wait-pad.clear span { color: rgba(69, 60, 99, 0.8); }
+
+/* きおくカード */
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
+.memory-card {
+  aspect-ratio: 3 / 4; border-radius: var(--r-panel); border: 2.5px solid var(--yoru);
+  background: var(--sora); font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+.memory-card .memory-face { color: var(--yoru); font-family: var(--font-display); }
+.memory-card.open, .memory-card.matched { background: #FFF; }
+.memory-card.open .memory-face, .memory-card.matched .memory-face { color: inherit; }
+.memory-card.matched { border-color: var(--wakaba); opacity: 0.8; }
+
+/* だんどりパズル */
+.puzzle-list { display: flex; flex-direction: column; gap: 8px; }
+.puzzle-step {
+  padding: 12px 16px; background: #FFF; border: 2.5px solid var(--yoru);
+  border-radius: var(--r-panel); font-size: 1rem; text-align: left; min-height: 50px;
+  box-shadow: var(--shadow-1);
+}
+.puzzle-step.ok { background: #DDF3E4; border-color: var(--wakaba); box-shadow: none; }
+.puzzle-step.ng { background: #FCE4EF; border-color: var(--momo); }
+
+/* ---- きろく ---- */
+.skill-row { display: grid; grid-template-columns: 7.5em 1fr 3em; align-items: center; gap: 8px; margin-bottom: 8px; }
+.skill-name { font-size: 0.85rem; font-weight: 700; }
+.skill-track { height: 14px; background: rgba(69, 60, 99, 0.1); border-radius: var(--r-pill); overflow: hidden; }
+.skill-fill { height: 100%; border-radius: var(--r-pill); transition: width 0.6s var(--ease-out); }
+.skill-val { font-variant-numeric: tabular-nums; font-size: 0.85rem; text-align: right; }
+.journal-entry {
+  display: flex; gap: 10px; align-items: baseline; padding: 10px 12px;
+  background: #FFF; border-radius: var(--r-panel); margin-bottom: 8px; border: 2px solid rgba(69, 60, 99, 0.15);
+}
+.journal-day { font-variant-numeric: tabular-nums; font-size: 0.8rem; color: var(--ink-soft); }
+.journal-mood { font-size: 1.1rem; }
+.journal-body { font-size: 0.95rem; overflow-wrap: anywhere; }
+
+/* ---- ずかん ---- */
+.zukan-buddy { text-align: center; padding: 10px 0; }
+.evolve-note { font-size: 0.85rem; color: var(--ink-soft); }
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.badge {
+  background: #FFF; border: 2px solid rgba(69, 60, 99, 0.2); border-radius: var(--r-panel);
+  padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px;
+}
+.badge.got { border-color: var(--yoru); box-shadow: var(--shadow-1); }
+.badge:not(.got) { opacity: 0.55; }
+.badge-icon { font-size: 1.6rem; }
+.badge b { font-size: 0.8rem; }
+.badge small { font-size: 0.65rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* ---- セレブレーション(Signature: ページ唯一の spring) ---- */
+.celebrate-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--ink-soft);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  animation: fade-in 0.25s var(--ease-move) both;
+}
+.celebrate-box {
+  background: var(--milk); border: 3px solid var(--yoru); border-radius: var(--r-panel);
+  padding: 28px 24px; text-align: center; max-width: 340px; width: 100%;
+  animation: spring-pop 0.6s var(--spring) both;
+}
+.celebrate-buddy { animation: spring-pop 0.6s var(--spring) 0.1s both; }
+.celebrate-title { font-family: var(--font-display); font-size: 1.4rem; margin: 8px 0 4px; }
+.celebrate-sub { color: var(--ink-soft); margin-bottom: 16px; }
+
+/* ---- モーション(load タイムライン1本 + spring 1箇所) ---- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spring-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- レスポンシブ ---- */
+@media (max-width: 374px) {
+  .quests-title { font-size: 1.4rem; }
+  .mood-grid { grid-template-columns: repeat(4, 1fr); }
+  .badge-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 720px) {
+  body { padding: 24px 0; }
+  .frame { border-radius: var(--r-panel); min-height: calc(100dvh - 48px); overflow: hidden; }
+}
